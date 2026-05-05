@@ -275,15 +275,18 @@ This makes the code easier to read, maintain, and improve.
 
 
 ```md
-![Desktop Screenshot](screenshots/desktop.png) (screenshots/desktop1.png) (screenshots/desktop2.png)
+![Desktop Screenshot](screenshots/desktop.png)
+![Desktop Screenshot](screenshots/desktop1.png)
+![Desktop Screenshot](screenshots/desktop1.png)
 ```
 
 ### Mobile View
 
 
 ```md
-![Mobile Screenshot](screenshots/mobile.png) (screenshots/mobile1.png) (screenshots/mobile2.png)
-```
+![Mobile Screenshot](screenshots/mobile.png)
+![Mobile Screenshot](screenshots/mobile2.png)
+![Mobile Screenshot](screenshots/mobile3.png)
 
 Suggested folder structure:
 
