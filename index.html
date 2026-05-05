@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dalel Chakchouk — Quilling Art Store</title>
+ 
+  <!-- Google Fonts: Cormorant Garamond (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+ 
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+ 
+  <script>
+    /* ── Tailwind config: extend with brand tokens ── */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:   '#FAF6F1',
+            sand:    '#EFE5D4',
+            blush:   '#D9BFAE',
+            terracotta: '#B5634A',
+            espresso:'#3B2416',
+            sage:    '#7A8C6E',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            body:    ['"DM Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+ 
+  
+</head>
+ 
+<body class="relative z-10">
+ 
+<!-- ════════════════════════════════════════════
+     NAVIGATION HEADER
+════════════════════════════════════════════ -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-md">
+ 
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex items-center justify-between h-[72px]">
+ 
+      <!-- Logo -->
+      <a href="#" class="flex flex-col leading-none group" aria-label="Dalel Chakchouk Home">
+        <span class="font-display text-2xl font-light tracking-wide text-espresso group-hover:text-terracotta transition-colors">
+          Dalel
+        </span>
+        <span class="font-body text-[0.55rem] uppercase tracking-[0.28em] text-blush mt-[-2px]">
+          Chakchouk
+        </span>
+      </a>
+ 
+      <!-- Desktop nav links -->
+      <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
+        <a href="#shop"       class="font-body text-sm tracking-wide text-espresso/70 hover:text-terracotta transition-colors">Gallery</a>
+        <a href="#process"    class="font-body text-sm tracking-wide text-espresso/70 hover:text-terracotta transition-colors">The Process</a>
+        <a href="#about"      class="font-body text-sm tracking-wide text-espresso/70 hover:text-terracotta transition-colors">About</a>
+        <a href="#newsletter" class="font-body text-sm tracking-wide text-espresso/70 hover:text-terracotta transition-colors">Contact</a>
+      </nav>
+ 
+      <!-- Desktop CTA -->
+      <div class="hidden md:flex items-center gap-4">
+        <a href="#shop" class="btn-shop text-xs">Order Now</a>
+        <!-- Cart icon -->
+        <button class="relative p-2 hover:opacity-70 transition-opacity" aria-label="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-espresso" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
+          </svg>
+          <span class="absolute top-0 right-0 w-4 h-4 bg-terracotta text-cream text-[9px] rounded-full flex items-center justify-center font-medium">3</span>
+        </button>
+      </div>
+ 
+      <!-- Hamburger (mobile) -->
+      <button id="ham-btn" class="md:hidden flex flex-col gap-[5px] p-2" aria-label="Toggle menu" aria-expanded="false">
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+ 
+    </div><!-- /flex row -->
+  </div><!-- /container -->
+ 
+  <!-- Mobile dropdown menu -->
+  <div id="mobile-menu" role="navigation" aria-label="Mobile">
+    <div class="bg-cream border-t border-sand px-6 py-4 flex flex-col gap-4">
+      <a href="#shop"       class="font-body text-sm tracking-wide text-espresso/70 hover:text-terracotta transition-colors py-1" onclick="closeMobileMenu()">Gallery</a>
+      <a href="#process"    class="font-body text-sm tracking-wide text-espresso/70 hover:text-terracotta transition-colors py-1" onclick="closeMobileMenu()">The Process</a>
+      <a href="#about"      class="font-body text-sm tracking-wide text-espresso/70 hover:text-terracotta transition-colors py-1" onclick="closeMobileMenu()">About</a>
+      <a href="#newsletter" class="font-body text-sm tracking-wide text-espresso/70 hover:text-terracotta transition-colors py-1" onclick="closeMobileMenu()">Contact</a>
+      <a href="#shop" class="btn-shop self-start text-xs mt-2" onclick="closeMobileMenu()">Order Now</a>
+    </div>
+  </div>
+ 
+</header>
+ 
+ 
+<!-- ════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════ -->
+<section id="hero" class="relative min-h-screen flex items-center pt-[72px] overflow-hidden spiral-bg">
+ 
+  <!-- Floating decorative paper strips -->
+  <div class="strip w-[3px] h-16 bg-terracotta/40 top-1/4 left-[8%]"  style="--r:15deg; animation-delay:0s;"></div>
+  <div class="strip w-[3px] h-10 bg-sage/50     top-1/3 right-[10%]" style="--r:-22deg; animation-delay:1.2s;"></div>
+  <div class="strip w-[3px] h-20 bg-blush/60    top-2/3 left-[18%]"  style="--r:8deg;  animation-delay:0.6s;"></div>
+  <div class="strip w-2 h-2 rounded-full bg-terracotta/30 top-[20%] right-[20%]" style="animation-delay:0.3s;"></div>
+  <div class="strip w-1.5 h-1.5 rounded-full bg-sage/40 bottom-[30%] left-[30%]" style="animation-delay:2s;"></div>
+ 
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full">
+    <div class="grid lg:grid-cols-2 gap-16 items-center py-20">
+ 
+      <!-- Left: copy -->
+      <div class="relative z-10">
+ 
+        <!-- Eyebrow -->
+        <p class="fade-up font-body text-xs uppercase tracking-[0.25em] text-terracotta mb-6" style="animation-delay:0.1s;">
+          Tunisian Quilling Art
+        </p>
+ 
+        <!-- Main headline -->
+        <h1 class="fade-up hero-tagline text-[clamp(3rem,7vw,5.5rem)] text-espresso leading-[1.05] mb-6" style="animation-delay:0.25s;">
+          Paper, Patience<br/>
+          <em class="text-terracotta">and Courage</em>
+        </h1>
+ 
+        <!-- Sub-copy -->
+        <p class="fade-up font-body font-light text-espresso/60 text-base leading-relaxed max-w-md mb-10" style="animation-delay:0.4s;">
+          Each piece is hand-rolled by Mme Dalel Chakchouk in Tunisia. Her art is a delicate expression of strength, beauty, and resilience in her fight against ALS.
+        </p>
+ 
+        <!-- CTA row -->
+        <div class="fade-up flex flex-wrap items-center gap-4" style="animation-delay:0.55s;">
+          <a href="#shop" class="inline-block px-8 py-3.5 bg-terracotta text-cream font-body text-sm tracking-widest uppercase rounded-full hover:bg-espresso transition-colors duration-300">
+            Explore Gallery
+          </a>
+          <a href="#process" class="inline-flex items-center gap-2 font-body text-sm text-espresso/60 hover:text-terracotta transition-colors group">
+            <span class="w-8 h-[1px] bg-current transition-all group-hover:w-12"></span>
+            Discover her process
+          </a>
+        </div>
+ 
+        <!-- Stats row -->
+        <div class="fade-up flex gap-10 mt-14" style="animation-delay:0.7s;">
+          <div>
+            <p class="font-display text-3xl font-light text-espresso">200+</p>
+            <p class="font-body text-xs uppercase tracking-widest text-blush mt-1">Artworks</p>
+          </div>
+          <div class="w-px bg-sand self-stretch"></div>
+          <div>
+            <p class="font-display text-3xl font-light text-espresso">100%</p>
+            <p class="font-body text-xs uppercase tracking-widest text-blush mt-1">Handmade</p>
+          </div>
+          <div class="w-px bg-sand self-stretch"></div>
+          <div>
+            <p class="font-display text-3xl font-light text-espresso">1.2k</p>
+            <p class="font-body text-xs uppercase tracking-widest text-blush mt-1">Tunisia Reviews</p>
+          </div>
+        </div>
+ 
+      </div>
+ 
+      <!-- Right: decorative quilling art mockup -->
+      <div class="fade-up hidden lg:flex items-center justify-center relative" style="animation-delay:0.3s;">
+ 
+        <!-- Main art frame -->
+        <div class="relative w-[420px] h-[460px]">
+ 
+          <!-- Outer frame -->
+          <div class="absolute inset-0 border border-sand rounded-sm"></div>
+          <!-- Inner mat -->
+          <div class="absolute inset-6 bg-gradient-to-br from-sand to-blush/50 rounded-sm flex items-center justify-center overflow-hidden">
+ 
+            <!-- Abstract quilling composition using layered SVG circles -->
+            <svg viewBox="0 0 340 360" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <!-- Background wash -->
+              <rect width="340" height="360" fill="#FAF6F1"/>
+ 
+              <!-- Concentric spiral petals — rose motif -->
+              <g transform="translate(170,180)">
+                <!-- Outer petals -->
+                <ellipse cx="0" cy="-70" rx="18" ry="38" fill="#D9BFAE" transform="rotate(0)" opacity="0.9"/>
+                <ellipse cx="0" cy="-70" rx="18" ry="38" fill="#C4A090" transform="rotate(45)" opacity="0.85"/>
+                <ellipse cx="0" cy="-70" rx="18" ry="38" fill="#D9BFAE" transform="rotate(90)" opacity="0.9"/>
+                <ellipse cx="0" cy="-70" rx="18" ry="38" fill="#C4A090" transform="rotate(135)" opacity="0.85"/>
+                <ellipse cx="0" cy="-70" rx="18" ry="38" fill="#D9BFAE" transform="rotate(180)" opacity="0.9"/>
+                <ellipse cx="0" cy="-70" rx="18" ry="38" fill="#C4A090" transform="rotate(225)" opacity="0.85"/>
+                <ellipse cx="0" cy="-70" rx="18" ry="38" fill="#D9BFAE" transform="rotate(270)" opacity="0.9"/>
+                <ellipse cx="0" cy="-70" rx="18" ry="38" fill="#C4A090" transform="rotate(315)" opacity="0.85"/>
+ 
+                <!-- Mid petals -->
+                <ellipse cx="0" cy="-46" rx="14" ry="28" fill="#B5634A" transform="rotate(22.5)" opacity="0.8"/>
+                <ellipse cx="0" cy="-46" rx="14" ry="28" fill="#C87B5E" transform="rotate(67.5)" opacity="0.75"/>
+                <ellipse cx="0" cy="-46" rx="14" ry="28" fill="#B5634A" transform="rotate(112.5)" opacity="0.8"/>
+                <ellipse cx="0" cy="-46" rx="14" ry="28" fill="#C87B5E" transform="rotate(157.5)" opacity="0.75"/>
+                <ellipse cx="0" cy="-46" rx="14" ry="28" fill="#B5634A" transform="rotate(202.5)" opacity="0.8"/>
+                <ellipse cx="0" cy="-46" rx="14" ry="28" fill="#C87B5E" transform="rotate(247.5)" opacity="0.75"/>
+                <ellipse cx="0" cy="-46" rx="14" ry="28" fill="#B5634A" transform="rotate(292.5)" opacity="0.8"/>
+                <ellipse cx="0" cy="-46" rx="14" ry="28" fill="#C87B5E" transform="rotate(337.5)" opacity="0.75"/>
+ 
+                <!-- Inner ring -->
+                <ellipse cx="0" cy="-26" rx="9" ry="16" fill="#8B3A2C" transform="rotate(0)"   opacity="0.85"/>
+                <ellipse cx="0" cy="-26" rx="9" ry="16" fill="#A04830" transform="rotate(60)"  opacity="0.8"/>
+                <ellipse cx="0" cy="-26" rx="9" ry="16" fill="#8B3A2C" transform="rotate(120)" opacity="0.85"/>
+                <ellipse cx="0" cy="-26" rx="9" ry="16" fill="#A04830" transform="rotate(180)" opacity="0.8"/>
+                <ellipse cx="0" cy="-26" rx="9" ry="16" fill="#8B3A2C" transform="rotate(240)" opacity="0.85"/>
+                <ellipse cx="0" cy="-26" rx="9" ry="16" fill="#A04830" transform="rotate(300)" opacity="0.8"/>
+ 
+                <!-- Center -->
+                <circle r="14" fill="#5C2418"/>
+                <circle r="8"  fill="#3B2416"/>
+                <circle r="3"  fill="#B5634A"/>
+              </g>
+ 
+              <!-- Small leaf clusters -->
+              <g transform="translate(80, 100) rotate(-20)">
+                <ellipse cx="0" cy="-14" rx="6" ry="12" fill="#7A8C6E" opacity="0.7"/>
+                <ellipse cx="0" cy="-14" rx="6" ry="12" fill="#5E7050" transform="rotate(30)" opacity="0.65"/>
+                <ellipse cx="0" cy="-14" rx="6" ry="12" fill="#7A8C6E" transform="rotate(-30)" opacity="0.65"/>
+              </g>
+              <g transform="translate(260, 260) rotate(30)">
+                <ellipse cx="0" cy="-14" rx="6" ry="12" fill="#7A8C6E" opacity="0.7"/>
+                <ellipse cx="0" cy="-14" rx="6" ry="12" fill="#5E7050" transform="rotate(30)" opacity="0.65"/>
+                <ellipse cx="0" cy="-14" rx="6" ry="12" fill="#7A8C6E" transform="rotate(-30)" opacity="0.65"/>
+              </g>
+              <g transform="translate(290, 90) rotate(15)">
+                <ellipse cx="0" cy="-10" rx="4" ry="9" fill="#7A8C6E" opacity="0.6"/>
+                <ellipse cx="0" cy="-10" rx="4" ry="9" fill="#5E7050" transform="rotate(40)" opacity="0.55"/>
+              </g>
+ 
+              <!-- Scattered tiny teardrops -->
+              <ellipse cx="55"  cy="280" rx="5" ry="9"  fill="#D9BFAE" transform="rotate(-30,55,280)"  opacity="0.8"/>
+              <ellipse cx="290" cy="130" rx="4" ry="7"  fill="#B5634A" transform="rotate(20,290,130)"  opacity="0.6"/>
+              <ellipse cx="100" cy="310" rx="3" ry="6"  fill="#7A8C6E" transform="rotate(10,100,310)"  opacity="0.7"/>
+              <ellipse cx="250" cy="55"  rx="4" ry="8"  fill="#D9BFAE" transform="rotate(-15,250,55)"  opacity="0.7"/>
+ 
+              <!-- Brand text at bottom -->
+              <text x="170" y="340" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="11" fill="#B5634A" letter-spacing="6" opacity="0.7">DALEL CHAKCHOUK</text>
+            </svg>
+ 
+          </div><!-- /inner mat -->
+ 
+          <!-- Corner accents -->
+          <div class="absolute top-2 left-2 w-4 h-4 border-t border-l border-terracotta/40"></div>
+          <div class="absolute top-2 right-2 w-4 h-4 border-t border-r border-terracotta/40"></div>
+          <div class="absolute bottom-2 left-2 w-4 h-4 border-b border-l border-terracotta/40"></div>
+          <div class="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-terracotta/40"></div>
+ 
+        </div><!-- /art frame -->
+ 
+        <!-- Floating badge -->
+        <div class="absolute -bottom-4 -right-4 bg-cream border border-sand rounded-full w-28 h-28 flex flex-col items-center justify-center shadow-lg">
+          <span class="font-display text-xl font-light text-terracotta leading-tight">Made</span>
+          <span class="font-display text-xl italic font-light text-espresso leading-tight">by hand</span>
+          <span class="font-body text-[0.5rem] uppercase tracking-widest text-blush mt-1">in Tunisia</span>
+        </div>
+ 
+      </div><!-- /right col -->
+ 
+    </div>
+  </div><!-- /container -->
+ 
+  <!-- Bottom wave separator -->
+  <div class="absolute bottom-0 left-0 right-0">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-12 fill-sand/40">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z"/>
+    </svg>
+  </div>
+ 
+</section>
+ 
+ 
+<!-- ════════════════════════════════════════════
+     MARQUEE BANNER
+════════════════════════════════════════════ -->
+<div class="bg-espresso py-3 overflow-hidden relative">
+  <div class="marquee-track flex gap-8 whitespace-nowrap" style="animation: marquee 22s linear infinite;">
+    <span class="font-display italic text-sm text-blush/80 tracking-wide">✦ Hand-Rolled Paper Art</span>
+    <span class="font-display italic text-sm text-terracotta/80 tracking-wide">✦ Custom Tunisian Pieces</span>
+    <span class="font-display italic text-sm text-blush/80 tracking-wide">✦ Art With a Purpose</span>
+    <span class="font-display italic text-sm text-terracotta/80 tracking-wide">✦ Delivery Across Tunisia</span>
+    <span class="font-display italic text-sm text-blush/80 tracking-wide">✦ Limited Edition Collections</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="font-display italic text-sm text-blush/80 tracking-wide">✦ Hand-Rolled Paper Art</span>
+    <span class="font-display italic text-sm text-terracotta/80 tracking-wide">✦ Custom Tunisian Pieces</span>
+    <span class="font-display italic text-sm text-blush/80 tracking-wide">✦ Art With a Purpose</span>
+    <span class="font-display italic text-sm text-terracotta/80 tracking-wide">✦ Delivery Across Tunisia</span>
+    <span class="font-display italic text-sm text-blush/80 tracking-wide">✦ Limited Edition Collections</span>
+  </div>
+</div>
+<style>
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track { display: flex; width: max-content; }
+</style>
+ 
+ 
+<!-- ════════════════════════════════════════════
+     PRODUCT SECTION
+════════════════════════════════════════════ -->
+<section id="shop" class="py-24 px-6 lg:px-10 bg-cream">
+  <div class="max-w-7xl mx-auto">
+ 
+    <!-- Section header -->
+    <div class="text-center mb-16 reveal">
+      <p class="font-body text-xs uppercase tracking-[0.28em] text-terracotta mb-3">The Collection</p>
+      <h2 class="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-light text-espresso leading-tight">
+        Every Curl Carries<br/><em>a Story</em>
+      </h2>
+      <div class="ornament-divider max-w-xs mx-auto mt-6">✦</div>
+    </div>
+ 
+    <!-- Product Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+ 
+      <!-- ── Card 1: Quilled Rose Frame ── -->
+      <article class="product-card rounded-sm reveal" style="transition-delay:0.05s;">
+        <span class="ribbon">Bestseller</span>
+        <div class="relative overflow-hidden h-64">
+          <div class="card-img absolute inset-0 img-rose flex items-center justify-center">
+            <!-- Quilling rose SVG -->
+            <svg viewBox="0 0 160 160" class="w-28 h-28" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(80,80)">
+                <ellipse cx="0" cy="-30" rx="10" ry="22" fill="#fae0e4" transform="rotate(0)"   opacity="0.9"/>
+                <ellipse cx="0" cy="-30" rx="10" ry="22" fill="#f4b8c1" transform="rotate(45)"  opacity="0.85"/>
+                <ellipse cx="0" cy="-30" rx="10" ry="22" fill="#fae0e4" transform="rotate(90)"  opacity="0.9"/>
+                <ellipse cx="0" cy="-30" rx="10" ry="22" fill="#f4b8c1" transform="rotate(135)" opacity="0.85"/>
+                <ellipse cx="0" cy="-30" rx="10" ry="22" fill="#fae0e4" transform="rotate(180)" opacity="0.9"/>
+                <ellipse cx="0" cy="-30" rx="10" ry="22" fill="#f4b8c1" transform="rotate(225)" opacity="0.85"/>
+                <ellipse cx="0" cy="-30" rx="10" ry="22" fill="#fae0e4" transform="rotate(270)" opacity="0.9"/>
+                <ellipse cx="0" cy="-30" rx="10" ry="22" fill="#f4b8c1" transform="rotate(315)" opacity="0.85"/>
+                <ellipse cx="0" cy="-18" rx="7" ry="14" fill="#e8707a" transform="rotate(22.5)"  opacity="0.85"/>
+                <ellipse cx="0" cy="-18" rx="7" ry="14" fill="#d45560" transform="rotate(67.5)"  opacity="0.8"/>
+                <ellipse cx="0" cy="-18" rx="7" ry="14" fill="#e8707a" transform="rotate(112.5)" opacity="0.85"/>
+                <ellipse cx="0" cy="-18" rx="7" ry="14" fill="#d45560" transform="rotate(157.5)" opacity="0.8"/>
+                <ellipse cx="0" cy="-18" rx="7" ry="14" fill="#e8707a" transform="rotate(202.5)" opacity="0.85"/>
+                <ellipse cx="0" cy="-18" rx="7" ry="14" fill="#d45560" transform="rotate(247.5)" opacity="0.8"/>
+                <ellipse cx="0" cy="-18" rx="7" ry="14" fill="#e8707a" transform="rotate(292.5)" opacity="0.85"/>
+                <ellipse cx="0" cy="-18" rx="7" ry="14" fill="#d45560" transform="rotate(337.5)" opacity="0.8"/>
+                <circle r="8" fill="#8b1a2c"/>
+                <circle r="4" fill="#5c0a1a"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="p-5">
+          <p class="font-body text-[0.6rem] uppercase tracking-widest text-sage mb-1.5">Wall Art</p>
+          <h3 class="font-display text-xl font-light text-espresso mb-2">Floral Quilling Frame</h3>
+          <p class="font-body text-xs text-espresso/50 leading-relaxed mb-4">
+            A delicate floral composition shaped by hand, bringing warmth, patience, and poetry into the home.
+          </p>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-lg text-terracotta">280 TND</span>
+            <a href="#" class="btn-shop">Order Now</a>
+          </div>
+        </div>
+      </article>
+ 
+      <!-- ── Card 2: Mandala Wall Art ── -->
+      <article class="product-card rounded-sm reveal" style="transition-delay:0.15s;">
+        <div class="relative overflow-hidden h-64">
+          <div class="card-img absolute inset-0 img-mandala flex items-center justify-center">
+            <svg viewBox="0 0 160 160" class="w-28 h-28" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(80,80)">
+                <!-- Outer ring -->
+                <rect x="-4" y="-50" width="8" height="18" rx="4" fill="#FAF6F1" transform="rotate(0)"   opacity="0.9"/>
+                <rect x="-4" y="-50" width="8" height="18" rx="4" fill="#EFE5D4" transform="rotate(30)"  opacity="0.8"/>
+                <rect x="-4" y="-50" width="8" height="18" rx="4" fill="#FAF6F1" transform="rotate(60)"  opacity="0.9"/>
+                <rect x="-4" y="-50" width="8" height="18" rx="4" fill="#EFE5D4" transform="rotate(90)"  opacity="0.8"/>
+                <rect x="-4" y="-50" width="8" height="18" rx="4" fill="#FAF6F1" transform="rotate(120)" opacity="0.9"/>
+                <rect x="-4" y="-50" width="8" height="18" rx="4" fill="#EFE5D4" transform="rotate(150)" opacity="0.8"/>
+                <rect x="-4" y="-50" width="8" height="18" rx="4" fill="#FAF6F1" transform="rotate(180)" opacity="0.9"/>
+                <rect x="-4" y="-50" width="8" height="18" rx="4" fill="#EFE5D4" transform="rotate(210)" opacity="0.8"/>
+                <rect x="-4" y="-50" width="8" height="18" rx="4" fill="#FAF6F1" transform="rotate(240)" opacity="0.9"/>
+                <rect x="-4" y="-50" width="8" height="18" rx="4" fill="#EFE5D4" transform="rotate(270)" opacity="0.8"/>
+                <rect x="-4" y="-50" width="8" height="18" rx="4" fill="#FAF6F1" transform="rotate(300)" opacity="0.9"/>
+                <rect x="-4" y="-50" width="8" height="18" rx="4" fill="#EFE5D4" transform="rotate(330)" opacity="0.8"/>
+                <!-- Mid ring -->
+                <ellipse cx="0" cy="-30" rx="5" ry="10" fill="#B5634A" transform="rotate(15)"  opacity="0.9"/>
+                <ellipse cx="0" cy="-30" rx="5" ry="10" fill="#7A8C6E" transform="rotate(75)"  opacity="0.9"/>
+                <ellipse cx="0" cy="-30" rx="5" ry="10" fill="#B5634A" transform="rotate(135)" opacity="0.9"/>
+                <ellipse cx="0" cy="-30" rx="5" ry="10" fill="#7A8C6E" transform="rotate(195)" opacity="0.9"/>
+                <ellipse cx="0" cy="-30" rx="5" ry="10" fill="#B5634A" transform="rotate(255)" opacity="0.9"/>
+                <ellipse cx="0" cy="-30" rx="5" ry="10" fill="#7A8C6E" transform="rotate(315)" opacity="0.9"/>
+                <!-- Center -->
+                <circle r="14" fill="#3B2416"/>
+                <circle r="8"  fill="#B5634A" opacity="0.85"/>
+                <circle r="4"  fill="#FAF6F1"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="p-5">
+          <p class="font-body text-[0.6rem] uppercase tracking-widest text-sage mb-1.5">Mandala</p>
+          <h3 class="font-display text-xl font-light text-espresso mb-2">Tunisian Mandala Art</h3>
+          <p class="font-body text-xs text-espresso/50 leading-relaxed mb-4">
+            Intricate circular patterns in soft earthy tones, designed as a calming handmade centrepiece.
+          </p>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-lg text-terracotta">350 TND</span>
+            <a href="#" class="btn-shop">Order Now</a>
+          </div>
+        </div>
+      </article>
+ 
+      <!-- ── Card 3: Custom Name Frame ── -->
+      <article class="product-card rounded-sm reveal" style="transition-delay:0.25s;">
+        <span class="ribbon" style="background:#7A8C6E;">New</span>
+        <div class="relative overflow-hidden h-64">
+          <div class="card-img absolute inset-0 img-frame flex items-center justify-center">
+            <svg viewBox="0 0 160 160" class="w-28 h-24" xmlns="http://www.w3.org/2000/svg">
+              <!-- Frame outline -->
+              <rect x="10" y="20" width="140" height="120" rx="4" fill="none" stroke="#FAF6F1" stroke-width="3" opacity="0.7"/>
+              <rect x="18" y="28" width="124" height="104" rx="2" fill="none" stroke="#EFE5D4" stroke-width="1.5" opacity="0.5"/>
+              <!-- Decorative corners -->
+              <ellipse cx="18" cy="28" rx="5" ry="8" fill="#D9BFAE" opacity="0.8" transform="rotate(-30,18,28)"/>
+              <ellipse cx="142" cy="28" rx="5" ry="8" fill="#D9BFAE" opacity="0.8" transform="rotate(30,142,28)"/>
+              <ellipse cx="18" cy="132" rx="5" ry="8" fill="#D9BFAE" opacity="0.8" transform="rotate(30,18,132)"/>
+              <ellipse cx="142" cy="132" rx="5" ry="8" fill="#D9BFAE" opacity="0.8" transform="rotate(-30,142,132)"/>
+              <!-- Name letters shaped from quilling -->
+              <text x="80" y="88" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="28" fill="#FAF6F1" opacity="0.9" letter-spacing="4">SARA</text>
+              <!-- Small flowers -->
+              <circle cx="35" cy="80" r="6" fill="#D9BFAE" opacity="0.7"/>
+              <circle cx="125" cy="80" r="6" fill="#D9BFAE" opacity="0.7"/>
+            </svg>
+          </div>
+        </div>
+        <div class="p-5">
+          <p class="font-body text-[0.6rem] uppercase tracking-widest text-sage mb-1.5">Custom Order</p>
+          <h3 class="font-display text-xl font-light text-espresso mb-2">Personalised Name Frame</h3>
+          <p class="font-body text-xs text-espresso/50 leading-relaxed mb-4">
+            A meaningful keepsake with a name, date, or word shaped in paper for a truly personal gift.
+          </p>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-lg text-terracotta">420 TND</span>
+            <a href="#" class="btn-shop">Order Now</a>
+          </div>
+        </div>
+      </article>
+ 
+      <!-- ── Card 4: Wedding Bouquet ── -->
+      <article class="product-card rounded-sm reveal" style="transition-delay:0.35s;">
+        <div class="relative overflow-hidden h-64">
+          <div class="card-img absolute inset-0 img-wedding flex items-center justify-center">
+            <svg viewBox="0 0 160 180" class="w-24 h-28" xmlns="http://www.w3.org/2000/svg">
+              <!-- Stem -->
+              <line x1="80" y1="155" x2="80" y2="100" stroke="#7A8C6E" stroke-width="3" stroke-linecap="round"/>
+              <!-- Leaves -->
+              <ellipse cx="66" cy="130" rx="10" ry="5" fill="#7A8C6E" opacity="0.8" transform="rotate(-30,66,130)"/>
+              <ellipse cx="94" cy="118" rx="10" ry="5" fill="#5E7050" opacity="0.8" transform="rotate(30,94,118)"/>
+              <!-- Flower 1 (centre) -->
+              <g transform="translate(80,78)">
+                <ellipse cx="0" cy="-18" rx="7" ry="14" fill="#EFE5D4" transform="rotate(0)"   opacity="0.95"/>
+                <ellipse cx="0" cy="-18" rx="7" ry="14" fill="#D9BFAE" transform="rotate(60)"  opacity="0.9"/>
+                <ellipse cx="0" cy="-18" rx="7" ry="14" fill="#EFE5D4" transform="rotate(120)" opacity="0.95"/>
+                <ellipse cx="0" cy="-18" rx="7" ry="14" fill="#D9BFAE" transform="rotate(180)" opacity="0.9"/>
+                <ellipse cx="0" cy="-18" rx="7" ry="14" fill="#EFE5D4" transform="rotate(240)" opacity="0.95"/>
+                <ellipse cx="0" cy="-18" rx="7" ry="14" fill="#D9BFAE" transform="rotate(300)" opacity="0.9"/>
+                <circle r="8" fill="#B5634A"/>
+              </g>
+              <!-- Flower 2 (left) -->
+              <g transform="translate(52,95)">
+                <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#EFE5D4" transform="rotate(0)"   opacity="0.9"/>
+                <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#D9BFAE" transform="rotate(72)"  opacity="0.85"/>
+                <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#EFE5D4" transform="rotate(144)" opacity="0.9"/>
+                <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#D9BFAE" transform="rotate(216)" opacity="0.85"/>
+                <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#EFE5D4" transform="rotate(288)" opacity="0.9"/>
+                <circle r="5" fill="#B5634A"/>
+              </g>
+              <!-- Flower 3 (right) -->
+              <g transform="translate(108,90)">
+                <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#EFE5D4" transform="rotate(0)"   opacity="0.9"/>
+                <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#D9BFAE" transform="rotate(72)"  opacity="0.85"/>
+                <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#EFE5D4" transform="rotate(144)" opacity="0.9"/>
+                <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#D9BFAE" transform="rotate(216)" opacity="0.85"/>
+                <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#EFE5D4" transform="rotate(288)" opacity="0.9"/>
+                <circle r="5" fill="#8B3A2C"/>
+              </g>
+              <!-- Ribbon -->
+              <path d="M68,155 Q80,165 92,155" fill="none" stroke="#D9BFAE" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="p-5">
+          <p class="font-body text-[0.6rem] uppercase tracking-widest text-sage mb-1.5">Occasions</p>
+          <h3 class="font-display text-xl font-light text-espresso mb-2">Keepsake Paper Bouquet</h3>
+          <p class="font-body text-xs text-espresso/50 leading-relaxed mb-4">
+            Everlasting handmade flowers for celebrations, home décor, or a gift that carries emotion.
+          </p>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-lg text-terracotta">580 TND</span>
+            <a href="#" class="btn-shop">Order Now</a>
+          </div>
+        </div>
+      </article>
+ 
+    </div><!-- /grid -->
+ 
+    <!-- Browse all CTA -->
+    <div class="text-center mt-12 reveal">
+      <a href="#" class="inline-flex items-center gap-3 font-body text-sm uppercase tracking-widest text-espresso/60 hover:text-terracotta transition-colors group">
+        View full collection
+        <span class="block w-8 h-[1px] bg-current transition-all group-hover:w-14"></span>
+      </a>
+    </div>
+ 
+  </div>
+</section>
+ 
+ 
+<!-- ════════════════════════════════════════════
+     OUR PROCESS SECTION
+════════════════════════════════════════════ -->
+<section id="process" class="py-24 px-6 lg:px-10 bg-sand/50">
+  <div class="max-w-7xl mx-auto">
+ 
+    <div class="text-center mb-16 reveal">
+      <p class="font-body text-xs uppercase tracking-[0.28em] text-terracotta mb-3">The Craft</p>
+      <h2 class="font-display text-[clamp(2rem,4.5vw,3.5rem)] font-light text-espresso">
+        From Paper Strip<br/><em>to Artwork</em>
+      </h2>
+    </div>
+ 
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+ 
+      <!-- Step 1 -->
+      <div class="reveal" style="transition-delay:0.05s;">
+        <div class="step-num">01</div>
+        <h3 class="font-display text-xl font-light text-espresso mt-1 mb-2">Choose</h3>
+        <p class="font-body text-xs text-espresso/55 leading-relaxed">
+          Every artwork starts with carefully selected colours, chosen to create softness, harmony, and emotion.
+        </p>
+      </div>
+ 
+      <!-- Step 2 -->
+      <div class="reveal" style="transition-delay:0.15s;">
+        <div class="step-num">02</div>
+        <h3 class="font-display text-xl font-light text-espresso mt-1 mb-2">Roll</h3>
+        <p class="font-body text-xs text-espresso/55 leading-relaxed">
+          Each strip is slowly rolled by hand, forming small curls that become petals, leaves, and patterns.
+        </p>
+      </div>
+ 
+      <!-- Step 3 -->
+      <div class="reveal" style="transition-delay:0.25s;">
+        <div class="step-num">03</div>
+        <h3 class="font-display text-xl font-light text-espresso mt-1 mb-2">Compose</h3>
+        <p class="font-body text-xs text-espresso/55 leading-relaxed">
+          The elements are shaped and placed one by one, turning patience into a delicate visual story.
+        </p>
+      </div>
+ 
+      <!-- Step 4 -->
+      <div class="reveal" style="transition-delay:0.35s;">
+        <div class="step-num">04</div>
+        <h3 class="font-display text-xl font-light text-espresso mt-1 mb-2">Finish</h3>
+        <p class="font-body text-xs text-espresso/55 leading-relaxed">
+          Each piece is carefully completed, prepared, and ready to be offered, displayed, or cherished.
+        </p>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ════════════════════════════════════════════
+     ABOUT / BRAND STORY
+════════════════════════════════════════════ -->
+<section id="about" class="py-24 px-6 lg:px-10 bg-espresso text-cream overflow-hidden relative">
+ 
+  <!-- Background motif -->
+  <div class="absolute inset-0 opacity-5 spiral-bg pointer-events-none"></div>
+ 
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+ 
+      <!-- Left: quote / story -->
+      <div class="reveal">
+        <p class="font-body text-xs uppercase tracking-[0.28em] text-terracotta mb-6">Her Story</p>
+        <blockquote class="font-display text-[clamp(1.8rem,4vw,3rem)] font-light italic leading-snug text-cream mb-8">
+          "A strip of paper can become<br/> a quiet act of courage."
+        </blockquote>
+        <p class="font-body font-light text-cream/60 text-sm leading-relaxed max-w-md mb-8">
+          Mme Dalel Chakchouk is a Tunisian artist who turns quilling into a language of patience, beauty, and resistance. Living with ALS, she creates each artwork as a way to keep expressing, creating, and fighting with grace.
+        </p>
+        <a href="#newsletter" class="btn-shop border-blush/50 text-blush hover:bg-blush/10 text-xs">
+          Stay in touch
+        </a>
+      </div>
+ 
+      <!-- Right: value pillars -->
+      <div class="grid grid-cols-2 gap-6 reveal">
+        <div class="bg-white/5 border border-white/10 rounded-sm p-6">
+          <div class="text-terracotta text-2xl mb-3">♻</div>
+          <h4 class="font-display text-lg font-light text-cream mb-1">Paper Art</h4>
+          <p class="font-body text-xs text-cream/50 leading-relaxed">Every piece is created from delicate paper strips, shaped with care.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-sm p-6">
+          <div class="text-terracotta text-2xl mb-3">✉</div>
+          <h4 class="font-display text-lg font-light text-cream mb-1">Gift-Ready</h4>
+          <p class="font-body text-xs text-cream/50 leading-relaxed">A meaningful handmade gift for birthdays, homes, and special moments.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-sm p-6">
+          <div class="text-terracotta text-2xl mb-3">✎</div>
+          <h4 class="font-display text-lg font-light text-cream mb-1">Custom Orders</h4>
+          <p class="font-body text-xs text-cream/50 leading-relaxed">Names, colours, occasions — each request is shaped with intention.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-sm p-6">
+          <div class="text-terracotta text-2xl mb-3">⭐</div>
+          <h4 class="font-display text-lg font-light text-cream mb-1">Loved in Tunisia</h4>
+          <p class="font-body text-xs text-cream/50 leading-relaxed">Customers across Tunisia value the emotion behind every handmade piece.</p>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════ -->
+<section class="py-24 px-6 lg:px-10 bg-cream">
+  <div class="max-w-7xl mx-auto">
+ 
+    <div class="text-center mb-16 reveal">
+      <p class="font-body text-xs uppercase tracking-[0.28em] text-terracotta mb-3">Kind Words</p>
+      <h2 class="font-display text-[clamp(2rem,4.5vw,3.5rem)] font-light text-espresso">
+        What Clients in Tunisia<br/><em>Are Saying</em>
+      </h2>
+    </div>
+ 
+    <div class="grid sm:grid-cols-3 gap-6">
+ 
+      <div class="testimonial-card reveal" style="transition-delay:0.05s;">
+        <div class="flex gap-0.5 mb-4">
+          <span class="text-terracotta text-xs">★★★★★</span>
+        </div>
+        <p class="font-display italic text-base text-espresso leading-relaxed mb-5">
+          "The floral frame I ordered for my mother was incredibly touching. You feel the patience and emotion in every detail."
+        </p>
+        <p class="font-body text-xs uppercase tracking-widest text-blush">— Lina B., Tunis</p>
+      </div>
+ 
+      <div class="testimonial-card reveal" style="transition-delay:0.15s;">
+        <div class="flex gap-0.5 mb-4">
+          <span class="text-terracotta text-xs">★★★★★</span>
+        </div>
+        <p class="font-display italic text-base text-espresso leading-relaxed mb-5">
+          "Mme Dalel's work has a soul. The piece arrived beautifully made and looked even more delicate than the photos."
+        </p>
+        <p class="font-body text-xs uppercase tracking-widest text-blush">— Yasmine K., Sousse</p>
+      </div>
+ 
+      <div class="testimonial-card reveal" style="transition-delay:0.25s;">
+        <div class="flex gap-0.5 mb-4">
+          <span class="text-terracotta text-xs">★★★★★</span>
+        </div>
+        <p class="font-display italic text-base text-espresso leading-relaxed mb-5">
+          "I ordered a personalised name frame as a gift. It was elegant, meaningful, and full of handmade charm."
+        </p>
+        <p class="font-body text-xs uppercase tracking-widest text-blush">— Nora H., Sfax</p>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ════════════════════════════════════════════
+     NEWSLETTER SECTION
+════════════════════════════════════════════ -->
+<section id="newsletter" class="py-20 px-6 lg:px-10 bg-terracotta relative overflow-hidden">
+ 
+  <!-- Decorative large circle -->
+  <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-espresso/20 pointer-events-none"></div>
+  <div class="absolute -left-12 -bottom-12 w-64 h-64 rounded-full bg-espresso/15 pointer-events-none"></div>
+ 
+  <div class="max-w-2xl mx-auto text-center relative z-10 reveal">
+    <p class="font-body text-xs uppercase tracking-[0.28em] text-cream/70 mb-4">Stay Inspired</p>
+    <h2 class="font-display text-[clamp(2rem,5vw,3.2rem)] font-light italic text-cream leading-tight mb-4">
+      Follow Dalel's<br/>Creative Journey
+    </h2>
+    <p class="font-body font-light text-cream/70 text-sm leading-relaxed mb-8">
+      Receive updates about new handmade pieces, custom orders, and the story behind each creation.
+    </p>
+    <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="handleNewsletterSubmit(event)">
+      <input
+        type="email"
+        placeholder="Your email address"
+        class="newsletter-input flex-1"
+        required
+        aria-label="Email for newsletter"
+      />
+      <button
+        type="submit"
+        class="flex-shrink-0 px-7 py-3 bg-cream text-terracotta font-body text-xs uppercase tracking-widest rounded-full hover:bg-espresso hover:text-cream transition-colors duration-300"
+      >
+        Subscribe
+      </button>
+    </form>
+    <p id="nl-success" class="hidden font-body text-xs text-cream/80 mt-4">✦ Thank you for supporting Dalel's journey.</p>
+  </div>
+</section>
+ 
+ 
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="bg-espresso text-sand pt-16 pb-8 px-6 lg:px-10">
+  <div class="max-w-7xl mx-auto">
+ 
+    <!-- Top footer grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+ 
+      <!-- Brand column -->
+      <div class="lg:col-span-1">
+        <div class="mb-4">
+          <p class="font-display text-2xl font-light text-cream tracking-wide">Dalel</p>
+          <p class="font-body text-[0.55rem] uppercase tracking-[0.28em] text-blush/70">Chakchouk</p>
+        </div>
+        <p class="font-body text-xs text-sand/60 leading-relaxed mb-5">
+          Hand-rolled quilling art from Tunisia, crafted with patience, courage, and care.
+        </p>
+        <!-- Social icons -->
+        <div class="flex gap-4">
+          <a href="#" aria-label="Instagram" class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center hover:border-terracotta hover:text-terracotta transition-colors text-sand/60 text-xs">IG</a>
+          <a href="#" aria-label="Pinterest" class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center hover:border-terracotta hover:text-terracotta transition-colors text-sand/60 text-xs">PT</a>
+          <a href="#" aria-label="Facebook" class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center hover:border-terracotta hover:text-terracotta transition-colors text-sand/60 text-xs">FB</a>
+        </div>
+      </div>
+ 
+      <!-- Shop links -->
+      <div>
+        <h5 class="font-body text-[0.6rem] uppercase tracking-widest text-blush/60 mb-4">Gallery</h5>
+        <ul class="flex flex-col gap-2.5">
+          <li><a href="#shop" class="footer-link text-xs">Wall Art</a></li>
+          <li><a href="#shop" class="footer-link text-xs">Mandalas</a></li>
+          <li><a href="#shop" class="footer-link text-xs">Custom Orders</a></li>
+          <li><a href="#shop" class="footer-link text-xs">Occasion Gifts</a></li>
+          <li><a href="#shop" class="footer-link text-xs">Handmade Pieces</a></li>
+        </ul>
+      </div>
+ 
+      <!-- Info links -->
+      <div>
+        <h5 class="font-body text-[0.6rem] uppercase tracking-widest text-blush/60 mb-4">Info</h5>
+        <ul class="flex flex-col gap-2.5">
+          <li><a href="#about"   class="footer-link text-xs">Her Story</a></li>
+          <li><a href="#process" class="footer-link text-xs">The Process</a></li>
+          <li><a href="#"        class="footer-link text-xs">Delivery</a></li>
+          <li><a href="#"        class="footer-link text-xs">Care Guide</a></li>
+          <li><a href="#"        class="footer-link text-xs">FAQ</a></li>
+        </ul>
+      </div>
+ 
+      <!-- Contact -->
+      <div>
+        <h5 class="font-body text-[0.6rem] uppercase tracking-widest text-blush/60 mb-4">Contact</h5>
+        <address class="not-italic flex flex-col gap-2.5 text-xs text-sand/60 font-body">
+          <p>Tunis, Tunisia</p>
+          <a href="mailto:hello@warakcreative.ma" class="footer-link">Contact for custom orders</a>
+          <a href="https://wa.me/2120600000000" class="footer-link">WhatsApp orders welcome</a>
+        </address>
+      </div>
+ 
+    </div>
+ 
+    <!-- Bottom bar -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6">
+      <p class="font-body text-[0.6rem] text-sand/40 uppercase tracking-widest">
+        © 2025 Dalel Chakchouk. All rights reserved.
+      </p>
+      <div class="flex gap-5">
+        <a href="#" class="footer-link text-[0.6rem] uppercase tracking-widest">Privacy Policy</a>
+        <a href="#" class="footer-link text-[0.6rem] uppercase tracking-widest">Terms of Use</a>
+      </div>
+    </div>
+ 
+  </div>
+</footer>
+ 
+ 
+<!-- ════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+  /* ── Navbar scroll state ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+ 
+  /* ── Mobile menu toggle ── */
+  const hamBtn     = document.getElementById('ham-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+ 
+  hamBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamBtn.classList.toggle('open', isOpen);
+    hamBtn.setAttribute('aria-expanded', isOpen);
+  });
+ 
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    hamBtn.classList.remove('open');
+    hamBtn.setAttribute('aria-expanded', 'false');
+  }
+ 
+  /* ── Scroll reveal using IntersectionObserver ── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target); // animate only once
+      }
+    });
+  }, { threshold: 0.12 });
+ 
+  revealEls.forEach(el => revealObserver.observe(el));
+ 
+  /* ── Newsletter form ── */
+  function handleNewsletterSubmit(e) {
+    e.preventDefault();
+    document.getElementById('nl-success').classList.remove('hidden');
+    e.target.reset();
+  }
+ 
+  /* ── Smooth anchor offsets (accounts for fixed header) ── */
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const offset = 80; // header height
+      window.scrollTo({
+        top: target.getBoundingClientRect().top + window.scrollY - offset,
+        behavior: 'smooth'
+      });
+    });
+  });
+</script>
+ 
+</body>
+</html>
